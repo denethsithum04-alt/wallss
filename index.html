@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSwallps — Premium 4K Wallpapers for PC, Mobile & Tablet</title>
+<meta name="description" content="DSwallps by Deneth Sithum — browse and download 1000+ hand-picked 4K, HD, mobile and ultrawide wallpapers across 14 categories.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b101c'/%3E%3Cpath d='M12 44l14-18 10 12 8-9 8 15z' fill='none' stroke='%2322d3ee' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='44' cy='20' r='5' fill='%23fbbf24'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 📁 images/ folder: drop your own assets here (logo.svg, og-banner.jpg, curated shots…).
+     The demo streams seeded placeholders from picsum.photos so it works out of the box. -->
+
+<!-- ══ SPLASH LOADER ══ -->
+<div id="splash" aria-hidden="true">
+  <div class="sp-logo">
+    <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14"/><path d="M14 44l14-18 10 12 8-9 8 15z"/><circle cx="44" cy="20" r="5"/></svg>
+  </div>
+  <div class="sp-name">DS<span>wallps</span></div>
+  <div class="sp-bar"><i></i></div>
+</div>
+
+<!-- ══ NAVIGATION ══ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo" data-page="home">
+      <svg class="logo-mark" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14"/><path d="M14 44l14-18 10 12 8-9 8 15z"/><circle cx="44" cy="20" r="5"/></svg>
+      <span class="logo-word">DS<em>wallps</em></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" data-page="home" class="on">Home</a>
+      <a href="#wallpapers" data-page="wallpapers">Wallpapers</a>
+      <a href="#categories" data-page="categories">Categories</a>
+      <a href="#upload" data-page="upload">Upload</a>
+      <a href="#about" data-page="about">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="fav-btn" data-page="favorites" title="Favorites">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.6C10.9 6.1 12.3 5 14.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z"/></svg>
+        <b id="favCount">0</b>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ══ HOME ══ -->
+<section class="page" id="page-home">
+  <div class="hero">
+    <div class="hero-bg a" id="heroBgA"></div>
+    <div class="hero-bg b" id="heroBgB"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-inner container">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">◈ Premium wallpaper vault — 4K · Ultrawide · Mobile</p>
+        <h1 class="reveal">Wallpapers that make<br>your screen feel <span class="hl">alive.</span></h1>
+        <p class="hero-sub reveal">Hand-curated backgrounds for PC, phones and tablets — from misty alpine dawns to neon night cities. Free, fast, forever beautiful.</p>
+        <form class="hero-search reveal" id="heroSearchForm">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="heroSearch" type="text" placeholder="Search “nebula”, “cyber”, “minimal”…" autocomplete="off">
+          <kbd>/</kbd>
+        </form>
+        <div class="hero-stats reveal">
+          <div class="stat"><b data-count id="statWalls">0</b><span>Wallpapers</span></div>
+          <div class="stat"><b data-count id="statDl">0</b><span>Downloads</span></div>
+          <div class="stat"><b data-count id="statCats">0</b><span>Categories</span></div>
+          <div class="stat"><b data-count id="statFavs">0</b><span>Favorites</span></div>
+        </div>
+      </div>
+      <aside class="hero-side reveal">
+        <div class="spot-card glass" id="spotCard">
+          <p class="spot-label">✦ Spotlight</p>
+          <h3 id="spotTitle">—</h3>
+          <div class="spot-meta">
+            <span class="chip" id="spotCat">—</span>
+            <span class="mono" id="spotRes">—</span>
+            <span class="mono" id="spotDl">—</span>
+          </div>
+          <div class="spot-acts">
+            <button class="btn" id="spotDlBtn"> Download</button>
+            <button class="btn ghost" id="spotPrevBtn">Preview</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="tick" aria-hidden="true"><div class="tick-track" id="tickTrack"></div></div>
+
+  <div class="container">
+    <div class="section">
+      <div class="sec-head reveal"><h2>Featured</h2><a class="view-all" data-page="wallpapers">View all →</a></div>
+      <div class="row-wrap reveal">
+        <div class="hrow" id="featRow"></div>
+        <div class="row-arrows"><button class="row-btn" data-row="featRow" data-dir="-1">←</button><button class="row-btn" data-row="featRow" data-dir="1">→</button></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-head reveal"><h2>Fresh Drops <small>latest added</small></h2><a class="view-all" data-page="wallpapers">View all →</a></div>
+      <div class="row-wrap reveal">
+        <div class="hrow" id="latestRow"></div>
+        <div class="row-arrows"><button class="row-btn" data-row="latestRow" data-dir="-1">←</button><button class="row-btn" data-row="latestRow" data-dir="1">→</button></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-head reveal"><h2>Trending <small>most downloaded</small></h2><a class="view-all" data-page="wallpapers">View all →</a></div>
+      <div class="row-wrap reveal">
+        <div class="hrow" id="popRow"></div>
+        <div class="row-arrows"><button class="row-btn" data-row="popRow" data-dir="-1">←</button><button class="row-btn" data-row="popRow" data-dir="1">→</button></div>
+      </div>
+    </div>
+    <div class="cta-band reveal">
+      <div><h3>Shoot in 4K? Share it with the world.</h3><p>Upload your own shots from the admin panel — they go live in the gallery instantly.</p></div>
+      <button class="btn big" data-page="upload">⤴ Upload wallpaper</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WALLPAPERS / GALLERY ══ -->
+<section class="page" id="page-wallpapers">
+  <div class="container">
+    <div class="page-head reveal"><h1>The <span class="hl">Collection</span></h1><p id="resCount">Loading…</p></div>
+    <div class="toolbar reveal">
+      <div class="search-mini">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="gSearch" type="text" placeholder="Search by name or category…" autocomplete="off">
+      </div>
+      <select id="sortSel" class="sel">
+        <option value="latest">Sort: Latest</option>
+        <option value="popular">Sort: Most downloaded</option>
+        <option value="liked">Sort: Most liked</option>
+        <option value="az">Sort: A → Z</option>
+      </select>
+    </div>
+    <div class="chips reveal" id="chips"></div>
+    <div class="masonry" id="masonry"></div>
+    <div id="sentinel" class="sentinel"><div class="skel-card"></div><div class="skel-card tall"></div><div class="skel-card"></div><div class="skel-card tall"></div></div>
+    <p class="end-note" id="endNote" hidden>— you've reached the end · <b id="endTotal"></b> wallpapers —</p>
+  </div>
+</section>
+
+<!-- ══ CATEGORIES ══ -->
+<section class="page" id="page-categories">
+  <div class="container">
+    <div class="page-head reveal"><h1>Browse by <span class="hl">Category</span></h1><p>14 curated universes. Pick a mood, dive in.</p></div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- ══ FAVORITES ══ -->
+<section class="page" id="page-favorites">
+  <div class="container">
+    <div class="page-head reveal"><h1>Your <span class="hl">Favorites</span></h1><p id="favHead">Wallpapers you've hearted, saved on this device.</p></div>
+    <div class="masonry" id="favGrid"></div>
+    <div class="empty" id="favEmpty" hidden>
+      <div class="empty-ico">♡</div>
+      <h3>No favorites yet</h3>
+      <p>Tap the heart on any wallpaper and it'll wait for you here.</p>
+      <button class="btn" data-page="wallpapers">Browse wallpapers</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ UPLOAD / ADMIN ══ -->
+<section class="page" id="page-upload">
+  <div class="container">
+    <div class="page-head reveal"><h1>Admin <span class="hl">Upload</span></h1><p>Owner panel — new wallpapers go live instantly (stored in localStorage for this demo).</p></div>
+    <div class="up-grid">
+      <form class="up-form glass reveal" id="upForm">
+        <label>Title <input id="uTitle" required maxlength="60" placeholder="e.g. Neon Harbor Rain"></label>
+        <div class="up-2col">
+          <label>Category <select id="uCat" class="sel"></select></label>
+          <label>Resolution <input id="uRes" list="resList" placeholder="3840x2160" value="3840x2160">
+            <datalist id="resList"><option value="3840x2160"><option value="2560x1440"><option value="1920x1080"><option value="1080x2400"><option value="1440x3200"><option value="2048x2732"></datalist></label>
+        </div>
+        <label>Image URL <input id="uUrl" placeholder="https://… (leave empty to use a random sample or file below)"></label>
+        <label>Or upload file <input id="uFile" type="file" accept="image/*"><small class="hint">In production this saves into <code>images/</code>. Demo keeps a compressed copy in localStorage.</small></label>
+        <label>Description <textarea id="uDesc" rows="3" maxlength="220" placeholder="Short story behind the shot…"></textarea></label>
+        <div class="up-acts">
+          <button type="button" class="btn ghost" id="uRandom">🎲 Random sample</button>
+          <button type="submit" class="btn">＋ Publish wallpaper</button>
+        </div>
+      </form>
+      <aside class="up-side reveal">
+        <div class="up-tips glass">
+          <h3>Curator tips</h3>
+          <ul>
+            <li>◆ Upload at native resolution — 4K gets a <b>4K badge</b>.</li>
+            <li>◆ Portrait shots auto-route to mobile & tablet grids.</li>
+            <li>◆ Titles with a mood word (“Misty”, “Neon”) get 2× more clicks.</li>
+          </ul>
+        </div>
+        <div class="up-manage glass">
+          <h3>Your uploads <span class="mono" id="upCount">0</span></h3>
+          <div id="upList"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="page" id="page-about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <h1 class="about-h1">Built for people who<br>stare at screens <span class="hl">all day.</span></h1>
+        <p class="about-p">DSwallps started as a personal folder of “too good to delete” screenshots. Today it's a curated vault of <b>1,000+ wallpapers</b> across 14 categories — every image checked for composition, color and crispness before it earns a slot.</p>
+        <p class="about-p">No accounts. No watermarks. No nonsense. Just press download and your desktop never looks boring again.</p>
+        <div class="tech-chips">
+          <span>HTML5</span><span>CSS3</span><span>Vanilla JS</span><span>localStorage API</span><span>Lazy-loading</span><span>Infinite scroll</span><span>Zero frameworks</span>
+        </div>
+      </div>
+      <div class="owner-card glass reveal">
+        <div class="owner-ava">DS</div>
+        <h3>Deneth Sithum</h3>
+        <p class="owner-role">Founder · Curator · Developer</p>
+        <p class="owner-quote">“A great wallpaper is the cheapest room makeover ever invented.”</p>
+        <div class="owner-stats">
+          <div><b>2026</b><span>Founded</span></div>
+          <div><b>14</b><span>Categories</span></div>
+          <div><b>1000+</b><span>Wallpapers</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="container f-cols">
+    <div class="f-brand">
+      <span class="logo-word">DS<em>wallps</em></span>
+      <p>The premium wallpaper vault. Free downloads for PC, mobile & tablet — curated by Deneth Sithum.</p>
+    </div>
+    <div class="f-col"><h4>Explore</h4>
+      <a data-page="home">Home</a><a data-page="wallpapers">Wallpapers</a><a data-page="categories">Categories</a><a data-page="favorites">Favorites</a><a data-page="upload">Upload</a>
+    </div>
+    <div class="f-col"><h4>Top categories</h4><div id="fCats"></div></div>
+  </div>
+  <div class="f-bottom">© 2026 DSwallps - Created by Deneth Sithum</div>
+</footer>
+
+<!-- ══ DETAIL OVERLAY ══ -->
+<div class="detail" id="detail" hidden>
+  <div class="d-box glass">
+    <button class="d-close" id="dClose">✕</button>
+    <div class="d-main">
+      <div class="d-media"><img id="dImg" alt=""></div>
+      <div class="d-info">
+        <span class="chip" id="dCat">—</span>
+        <h2 id="dTitle">—</h2>
+        <p class="d-desc" id="dDesc"></p>
+        <div class="d-specs">
+          <div><span>Resolution</span><b class="mono" id="dRes">—</b></div>
+          <div><span>Downloads</span><b class="mono" id="dDl">—</b></div>
+          <div><span>Likes</span><b class="mono" id="dLike">—</b></div>
+          <div><span>Added</span><b class="mono" id="dDate">—</b></div>
+        </div>
+        <div class="d-acts">
+          <button class="btn big" id="dDlBtn">⬇ Download</button>
+          <button class="btn ghost" id="dFavBtn">♡ Favorite</button>
+          <button class="btn ghost" id="dShareBtn">⧉ Copy link</button>
+        </div>
+      </div>
+    </div>
+    <div class="d-rel"><h3>Related wallpapers</h3><div class="rel-grid" id="dRel"></div></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<button id="toTop" title="Back to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
